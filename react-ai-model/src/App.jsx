@@ -24,7 +24,7 @@ const [carts,setCarts]=useState([])
       {/* name of each tab group should be unique */}
 <div className="tabs tabs-box justify-center">
   <input type="radio" name="my_tabs_1" onClick={()=>setActive('model')} className="tab rounded-full w-40" aria-label="Models" defaultChecked/>
-  <input type="radio" name="my_tabs_1" onClick={()=>setActive('cart')} className="tab rounded-full w-40" aria-label="Cart"  />
+  <input type="radio" name="my_tabs_1" onClick={()=>setActive('cart')} className="tab rounded-full w-40" aria-label={`Carts(${carts.length})`}  />
   
 </div>
       {active==='model'? (<Models modelsPromise={modelsPromise} carts={carts} setCarts={setCarts}></Models>) : (<Cart carts={carts} setCarts={setCarts}></Cart>)}

@@ -5,6 +5,10 @@ const Cart = ({carts,setCarts}) => {
     const handlePayment=()=>{
         setCarts([])
     }
+    const handleDlt=(cart)=>{
+        const filteredArr=carts.filter(c=>c.id!==cart.id)
+        setCarts(filteredArr)
+    }
     return (
         <div className='py-10'>
            <h2 className='text-2xl font-bold' >Your Cart</h2>
@@ -23,7 +27,10 @@ const Cart = ({carts,setCarts}) => {
                         </div>
                         
                     </div>
-                    <div className='text-2xl font-bold '>${cart.price}/month</div>
+                    <div className='flex justify-between gap-2 items-center'>
+                        <div className='text-2xl font-bold '>${cart.price}/month</div>
+                        <button onClick={()=>handleDlt(cart)} className='btn btn-error rounded-full'>X</button>
+                    </div>
                 </div>)
             }
            </div>
